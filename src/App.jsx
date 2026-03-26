@@ -136,7 +136,7 @@ export default function App() {
 
   useEffect(() => { saveState(state); }, [state]);
 
-  const totalML = state.logs.reduce((s, l) => s + l.ml, 0);
+  const totalML = state.logs.reduce((s, l) => s + l.rawMl, 0);
   const pct = Math.min(totalML / state.goal, 1.25);
   const drinkObj = DRINK_TYPES.find(d => d.id === state.drinkType) || DRINK_TYPES[0];
   const remaining = Math.max(state.goal - totalML, 0);
